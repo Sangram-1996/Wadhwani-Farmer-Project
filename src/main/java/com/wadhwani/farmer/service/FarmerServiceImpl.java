@@ -6,6 +6,7 @@ import com.wadhwani.farmer.exception.InvalidRequestException;
 import com.wadhwani.farmer.model.FarmerDTO;
 import com.wadhwani.farmer.repository.FarmerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.*;
@@ -21,11 +22,14 @@ public class FarmerServiceImpl implements FarmerService{
 
     private final List<String> TARGET_LANGS = List.of("hi", "mr", "te", "pa");
 
+    @Value("${google.translate.api.key}")
+    private String googleApiKey;
+
     @Override
     public String processAndSaveFarmers(MultipartFile file) {
        try { // Initialize Google Translate
            Translate translate = TranslateOptions.newBuilder()
-                   .setApiKey("ADD THE GOOGLE KEY")
+                   .setApiKey(googleApiKey)
                    .build()
                    .getService();
 
